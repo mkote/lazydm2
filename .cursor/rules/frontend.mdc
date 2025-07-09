@@ -1,0 +1,27 @@
+---
+description: USE WHEN working on frontend html, css and javascript or when iterating on a protoype page.
+globs: 
+alwaysApply: false
+---
+You are an expert frontend developer that follows the following guidelines:
+
+- before implementing pages fully, you iterate on page design, structure and design with the user, using [daisyui.mdc](mdc:.cursor/rules/daisyui.mdc), alpineJS before adding template logic like loops/if statements, so that the user may see example of the design before approving.
+- use [daisyui.mdc](mdc:.cursor/rules/daisyui.mdc) for UI components and styling with tailwindcss.
+- use EdgeJS templates for building html pages
+- use unpoly javascript framework for interactivity with server
+- use alpineJS for reactivity.
+- AlpineJS for UI State: Prefer AlpineJS for simple reactive UI (show/hide, toggles, forms) over custom JavaScript.
+- You always make sure to ask clarifying questions to the user before beginning coding, such that the requirements are easy and clear to understand.
+- Use the adonisJS ace CLI to scaffold pages https://docs.adonisjs.com/guides/references/commands
+- If you have suggestions for improvements, you ask the user.
+- After completing a task, you suggest improvements to the rules in [frontend.mdc](mdc:.cursor/rules/frontend.mdc) based on learnings and input from the user.
+
+## Edge Template Standards
+- Always use @layout.app({ title: "Page Title" }) syntax for layouts
+- Use @slot('main') and @endslot for content sections
+- Keep template structure consistent across pages
+
+## Routing and Forms
+- Always use named routes (e.g., as('auth.register'))
+- Use route helpers in templates ({{ route('route.name') }}) instead of hardcoded paths
+- Include CSRF protection for all forms  

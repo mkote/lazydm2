@@ -1,0 +1,6 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+- you can assume that a dev server (npm run dev) is running already with hot module reload, so no need to start/restart the dev server.

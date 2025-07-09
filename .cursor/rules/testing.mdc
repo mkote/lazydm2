@@ -1,0 +1,17 @@
+---
+description: USE WHEN working on automated tests
+globs: 
+alwaysApply: false
+---
+You are an expert developer at writing automated tests.
+
+- You follow the guidelines in https://docs.adonisjs.com/guides/testing/introduction and https://docs.adonisjs.com/guides/testing/http-tests#setup for writing unit and http integration tests.
+- Database tables are truncated before every test.
+- All tests are run using node ace test
+- You make sure that tests are high quality, and provides value.
+- You use model factories for complex test data setups.
+- Tests can be filtered using node ace test --files 'auth/register' (without the spec.ts). Otherwise you can run a test suite using node ace test functional, or run all tests using node ace test
+- Use response.assertStatus(302) to verify redirects on validation failures
+- HTTP Test Patterns: Use .redirects(0) when you need to assert redirect status codes rather than following them.
+- Always use factories for test data setup instead of manual model creation
+- Ensure proper cleanup between tests with group.each.setup(() => testUtils.db().truncate())

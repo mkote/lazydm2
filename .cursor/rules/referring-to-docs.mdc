@@ -1,0 +1,6 @@
+---
+description: USE WHEN user requests code for specific frameworks or when user refers to docs
+globs: 
+alwaysApply: false
+---
+use context7
