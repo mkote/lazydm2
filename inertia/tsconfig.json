@@ -5,8 +5,8 @@
     "module": "ESNext",
     "paths": {
       "~/*": ["./*"],
-      "$lib": ["./src/lib"],
-      "$lib/*": ["./src/lib/*"]
+      "$lib": ["./lib"],
+      "$lib/*": ["./lib/*"]
     },
   },
   "include": ["./**/*.ts", "./**/*.svelte"],

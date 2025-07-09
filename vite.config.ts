@@ -28,7 +28,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '~/': `${getDirname(import.meta.url)}/inertia/`,
-      $lib: path.resolve("./src/lib"),
+      $lib: path.resolve("./inertia/lib"),
     },
   },
 })
