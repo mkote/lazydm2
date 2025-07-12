@@ -5,24 +5,14 @@
   import { inertia } from '@inertiajs/svelte'
 
   import { Button } from "$lib/components/ui/button/index.js";
-  import { Label } from "$lib/components/ui/label/index.js";
-  import { Input } from "$lib/components/ui/input/index.js";
   import * as Card from "$lib/components/ui/card/index.js";
-  import * as Alert from "$lib/components/ui/alert/index.js";
 
-  let { greeting, routes, success = '' }: InferPageProps<HomeController, 'show'> = $props()
+  let { greeting, routes }: InferPageProps<HomeController, 'show'> = $props()
 </script>
 <svelte:head>
   <title>Homepage</title>
 </svelte:head>
 <Layout routes={routes}>
-  {#if success}
-    <div class="mb-4">
-      <Alert.Root class="border-green-200 bg-green-50 text-green-800">
-        <Alert.Description>{success}</Alert.Description>
-      </Alert.Root>
-    </div>
-  {/if}
 
   <h1>Welcome</h1>
   <p>Hello there, welcome to your first Inertia app!</p>

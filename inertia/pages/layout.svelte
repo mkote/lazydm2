@@ -1,8 +1,21 @@
 <script lang="ts">
-  import { inertia } from '@inertiajs/svelte'
+  import { inertia, router, page } from '@inertiajs/svelte'
   import { Button } from "$lib/components/ui/button/index.js";
+  import { Toaster } from '$lib/components/ui/sonner/index.js';
+  import FlashMessages from '$lib/components/FlashMessages.svelte';
 
   let { children, routes = {} } = $props()
+  
+  // Get user from shared data
+  let user = $derived($page.props.user)
+
+  function handleLogout() {
+    router.post('/logout', {}, {
+      onFinish: () => {
+        // Optional: Add any cleanup logic here
+      }
+    })
+  }
 </script>
 
 <main class="min-h-screen bg-background">
@@ -18,19 +31,34 @@
 
       <!-- Navigation Buttons -->
       <div class="flex items-center space-x-4">
-        {#if routes.register}
-          <a use:inertia href={routes.register}>
-            <Button variant="outline" class="text-sm">
-              Register
-            </Button>
-          </a>
-        {/if}
-        {#if routes.login}
-          <a use:inertia href={routes.login}>
-            <Button class="text-sm">
-              Login
-            </Button>
-          </a>
+        {#if user}
+          <!-- Logged in user -->
+          <span class="text-sm text-muted-foreground">
+            Welcome, {user.username}!
+          </span>
+          <Button 
+            variant="outline" 
+            class="text-sm" 
+            onclick={handleLogout}
+          >
+            Logout
+          </Button>
+        {:else}
+          <!-- Not logged in -->
+          {#if routes.register}
+            <a use:inertia href={routes.register}>
+              <Button variant="outline" class="text-sm">
+                Register
+              </Button>
+            </a>
+          {/if}
+          {#if routes.login}
+            <a use:inertia href={routes.login}>
+              <Button class="text-sm">
+                Login
+              </Button>
+            </a>
+          {/if}
         {/if}
       </div>
     </div>
@@ -39,4 +67,10 @@
   <article class="container mx-auto px-4 py-6">
     {@render children()}
   </article>
+
+  <!-- Global Flash Messages Toast -->
+  <FlashMessages />
+  
+  <!-- Sonner Toast Container -->
+  <Toaster position="bottom-left" />
 </main>

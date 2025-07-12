@@ -52,6 +52,7 @@ export default class AuthController {
       const user = await User.verifyCredentials(email, password)
       await auth.use('web').login(user)
 
+      session.flash('success', `Welcome back, ${user.username}!`)
       return response.redirect().toRoute('home')
     } catch (error) {
       if (error.messages) {
@@ -63,8 +64,9 @@ export default class AuthController {
     }
   }
 
-  async logout({ auth, response }: HttpContext) {
+  async logout({ auth, response, session }: HttpContext) {
     await auth.use('web').logout()
+    session.flash('success', 'You have been logged out successfully.')
     return response.redirect().toRoute('auth.login')
   }
 }

@@ -41,6 +41,9 @@ This is a LazyDM project built with AdonisJS 6 and Svelte 5 using Inertia.js for
 **AdonisJS CLI:**
 
 - `node ace` - Show available Ace commands
+- `node ace make:controller` - Create new controller
+- `node ace make:validator` - Create new Vine.js validator
+- `node ace list:routes` - List all application routes
 - Use `node ace` to scaffold models, migrations, controllers, etc.
 
 ## Architecture
@@ -49,6 +52,7 @@ This is a LazyDM project built with AdonisJS 6 and Svelte 5 using Inertia.js for
 
 - **Models:** `app/models/` - Lucid ORM models
 - **Controllers:** `app/controllers/` - HTTP request handlers
+- **Validators:** `app/validators/` - Vine.js validation schemas
 - **Middleware:** `app/middleware/` - Authentication and request processing
 - **Routes:** `start/routes.ts` - HTTP route definitions
 - **Config:** `config/` - Application configuration
@@ -95,6 +99,106 @@ This is a LazyDM project built with AdonisJS 6 and Svelte 5 using Inertia.js for
 - Test files: `tests/unit/**/*.spec.ts` and `tests/functional/**/*.spec.ts`
 - Unit tests timeout: 2000ms, Functional tests timeout: 30000ms
 
+## Authentication System
+
+**Current Implementation:**
+- Session-based authentication with `User` model
+- User fields: `id`, `username` (unique, min 2 chars), `email` (unique), `password`
+- Routes: `/auth/login`, `/auth/register`, `/logout`
+- Middleware: `AuthMiddleware` redirects to `/auth/login` when unauthenticated
+- Controllers: `AuthController` handles registration, login, logout
+- Validation: Vine.js validators in `app/validators/auth.ts`
+
+**Key Features:**
+- Auto-login after successful registration
+- Flash messages for success/error feedback
+- Form validation with field-level error highlighting
+- Password confirmation validation
+- Email and username uniqueness validation
+
+## Route Generation
+
+**Always use dynamic route generation, never hardcode URLs:**
+
+```typescript
+// In controllers
+import router from '@adonisjs/core/services/router'
+
+// Generate URLs for named routes
+const loginUrl = router.builder().make('auth.login')
+const registerUrl = router.builder().make('auth.register')
+
+// Pass to Inertia views
+return inertia.render('page', { routes: { login: loginUrl } })
+```
+
+## Svelte 5 + Inertia.js Best Practices
+
+**Component Props (Runes Mode):**
+```svelte
+<!-- Use $props() instead of export let -->
+<script lang="ts">
+  let { errors = {}, routes } = $props()
+</script>
+```
+
+**Reactive Values:**
+```svelte
+<!-- Use $derived instead of $: -->
+<script lang="ts">
+  let hasErrors = $derived(Object.keys(errors).length > 0)
+</script>
+```
+
+**Inertia Navigation:**
+```svelte
+<!-- Always use use:inertia for SPA navigation -->
+<script lang="ts">
+  import { inertia } from '@inertiajs/svelte'
+</script>
+
+<a use:inertia href={routes.login}>Login</a>
+```
+
+**Form Submissions:**
+```svelte
+<!-- Use router.post() for form submissions -->
+<script lang="ts">
+  import { router } from '@inertiajs/svelte'
+  
+  function handleSubmit() {
+    router.post(routes.register, form, {
+      onFinish: () => { /* cleanup */ }
+    })
+  }
+</script>
+```
+
+## shadcn-svelte Integration
+
+**Available Components:**
+- `Button`, `Input`, `Label`, `Card`, `Alert`, `Checkbox`
+- Located in `inertia/lib/components/ui/`
+- Use `npx shadcn-svelte@latest add <component>` to add more
+
+**Usage Pattern:**
+```svelte
+<script lang="ts">
+  import { Button } from '$lib/components/ui/button/index.js'
+  import * as Card from '$lib/components/ui/card/index.js'
+  import * as Alert from '$lib/components/ui/alert/index.js'
+</script>
+
+<Card.Root>
+  <Card.Header>
+    <Card.Title>Title</Card.Title>
+  </Card.Header>
+  <Card.Content>
+    <!-- content -->
+  </Card.Content>
+</Card.Root>
+```
+
 ## Important Notes
 
 - Development server runs with hot reload by default
@@ -104,3 +208,6 @@ This is a LazyDM project built with AdonisJS 6 and Svelte 5 using Inertia.js for
 - Use flash messages for user feedback
 - Always use named routes and route helpers in templates
 - Include CSRF protection for all forms
+- **NEVER hardcode URLs** - always use `router.builder().make()` for route generation
+- Use `use:inertia` directive for all navigation links to maintain SPA behavior
+- Follow Svelte 5 runes mode patterns (`$props()`, `$derived()`) instead of legacy syntax

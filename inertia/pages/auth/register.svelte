@@ -5,7 +5,6 @@
   import { Input } from '$lib/components/ui/input/index.js'
   import { Label } from '$lib/components/ui/label/index.js'
   import * as Card from '$lib/components/ui/card/index.js'
-  import * as Alert from '$lib/components/ui/alert/index.js'
   let { errors = {}, routes } = $props()
 
   let form = {
@@ -16,8 +15,6 @@
   }
 
   let isLoading = false
-
-  let hasErrors = $derived(Object.keys(errors).length > 0)
 
   function handleSubmit(event: Event) {
     event.preventDefault()
@@ -54,24 +51,6 @@
       </Card.Header>
 
       <Card.Content class="space-y-4">
-        {#if hasErrors}
-          <Alert.Root variant="destructive">
-            <Alert.Description>
-              {#if errors.general}
-                {errors.general[0]}
-              {:else}
-                Please fix the following errors:
-                <ul class="mt-2 list-disc list-inside">
-                  {#each Object.entries(errors) as [field, messages]}
-                    {#each messages as message}
-                      <li>{message}</li>
-                    {/each}
-                  {/each}
-                </ul>
-              {/if}
-            </Alert.Description>
-          </Alert.Root>
-        {/if}
 
         <form on:submit={handleSubmit} class="space-y-4">
           <div class="space-y-2">
