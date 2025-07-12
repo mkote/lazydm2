@@ -1,38 +1,30 @@
 <script lang="ts">
   import Layout from '../layout.svelte'
-  import { router, inertia } from '@inertiajs/svelte'
+  import { inertia, useForm } from '@inertiajs/svelte'
   import { Button } from '$lib/components/ui/button/index.js'
   import { Input } from '$lib/components/ui/input/index.js'
   import { Label } from '$lib/components/ui/label/index.js'
   import * as Card from '$lib/components/ui/card/index.js'
+  import * as Alert from '$lib/components/ui/alert/index.js'
 
-  let { errors = {}, routes } = $props()
+  let { routes } = $props()
 
-  let form = {
+  // Use Inertia.js form helper
+  let form = useForm({
     email: '',
     password: ''
-  }
-
-  let isLoading = false
-
+  })
 
   function handleSubmit(event: Event) {
     event.preventDefault()
-    isLoading = true
-
-    router.post(routes.login, form, {
-      onFinish: () => {
-        isLoading = false
-      },
-      onError: () => {
-        isLoading = false
-      }
-    })
+    form.post(routes.login)
   }
 
   function getFieldError(field: string): boolean {
-    return errors && (errors[field] || errors.general)
+    return form.errors[field] !== undefined
   }
+
+  let hasValidationErrors = $derived(form.hasErrors)
 </script>
 
 <svelte:head>
@@ -51,6 +43,18 @@
       </Card.Header>
 
       <Card.Content class="space-y-4">
+        {#if hasValidationErrors}
+          <Alert.Root variant="destructive">
+            <Alert.Title>Please fix the following errors:</Alert.Title>
+            <Alert.Description>
+              <ul class="mt-2 list-disc list-inside space-y-1">
+                {#each Object.entries(form.errors) as [field, error]}
+                  <li><strong>{field}:</strong> {error}</li>
+                {/each}
+              </ul>
+            </Alert.Description>
+          </Alert.Root>
+        {/if}
 
         <form on:submit={handleSubmit} class="space-y-4">
           <div class="space-y-2">
@@ -77,8 +81,8 @@
             />
           </div>
 
-          <Button type="submit" class="w-full" disabled={isLoading}>
-            {isLoading ? 'Signing in...' : 'Sign in'}
+          <Button type="submit" class="w-full" disabled={form.processing}>
+            {form.processing ? 'Signing in...' : 'Sign in'}
           </Button>
         </form>
       </Card.Content>

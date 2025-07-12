@@ -1,44 +1,31 @@
 <script lang="ts">
   import Layout from '../layout.svelte'
-  import { router, inertia } from '@inertiajs/svelte'
+  import { inertia, useForm, router } from '@inertiajs/svelte'
   import { Button } from '$lib/components/ui/button/index.js'
   import { Input } from '$lib/components/ui/input/index.js'
   import { Label } from '$lib/components/ui/label/index.js'
   import * as Card from '$lib/components/ui/card/index.js'
-  let { errors = {}, routes } = $props()
+  import * as Alert from '$lib/components/ui/alert/index.js'
 
-  let form = {
+  let { routes } = $props()
+
+  // Use Inertia.js form helper
+  let form = useForm({
     email: '',
     username: '',
     password: '',
     password_confirmation: ''
-  }
-
-  let isLoading = false
+  })
 
   function handleSubmit(event: Event) {
     event.preventDefault()
-    isLoading = true
-    
-    router.post(routes.register, form, {
-      onFinish: () => {
-        isLoading = false
-      },
-      onError: () => {
-        isLoading = false
-      }
-    })
-  }
-
-  function getFieldError(field: string): boolean {
-    return errors && (errors[field] || errors.general)
+    $form.post(routes.register)
   }
 </script>
 
 <svelte:head>
   <title>Register - LazyDM</title>
 </svelte:head>
-
 <Layout routes={routes}>
 <div class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
   <div class="max-w-md w-full space-y-8">
@@ -51,30 +38,37 @@
       </Card.Header>
 
       <Card.Content class="space-y-4">
-
-        <form on:submit={handleSubmit} class="space-y-4">
+        <form onsubmit={handleSubmit} class="space-y-4">
           <div class="space-y-2">
             <Label for="email">Email</Label>
             <Input
               id="email"
               type="email"
-              bind:value={form.email}
+              bind:value={$form.email}
               required
-              class={getFieldError('email') ? 'border-red-500 focus:border-red-500' : ''}
+              class={$form.errors.email ? 'border-red-500 focus:border-red-500' : ''}
               placeholder="Enter your email"
             />
           </div>
+          {#if $form.errors.email}
+            <div>email error</div>
+            <div>{$form.errors.email}</div>
+          {/if}
 
           <div class="space-y-2">
             <Label for="username">Username</Label>
             <Input
               id="username"
               type="text"
-              bind:value={form.username}
+              bind:value={$form.username}
               required
-              class={getFieldError('username') ? 'border-red-500 focus:border-red-500' : ''}
+              class={$form.errors.username ? 'border-red-500 focus:border-red-500' : ''}
               placeholder="Choose a username"
             />
+            {#if $form.errors.username}
+              <div>username error</div>
+              <div>{$form.errors.username}</div>
+            {/if}
           </div>
 
           <div class="space-y-2">
@@ -82,9 +76,9 @@
             <Input
               id="password"
               type="password"
-              bind:value={form.password}
+              bind:value={$form.errors.password}
               required
-              class={getFieldError('password') ? 'border-red-500 focus:border-red-500' : ''}
+              class={$form.errors.password ? 'border-red-500 focus:border-red-500' : ''}
               placeholder="Enter your password"
             />
           </div>
@@ -94,15 +88,15 @@
             <Input
               id="password_confirmation"
               type="password"
-              bind:value={form.password_confirmation}
+              bind:value={$form.password_confirmation}
               required
-              class={getFieldError('password_confirmation') ? 'border-red-500 focus:border-red-500' : ''}
+              class={$form.errors.password_confirmation ? 'border-red-500 focus:border-red-500' : ''}
               placeholder="Confirm your password"
             />
           </div>
 
-          <Button type="submit" class="w-full" disabled={isLoading}>
-            {isLoading ? 'Creating account...' : 'Create account'}
+          <Button type="submit" class="w-full" disabled={$form.processing}>
+            {$form.processing ? 'Creating account...' : 'Create account'}
           </Button>
         </form>
       </Card.Content>

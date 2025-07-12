@@ -211,3 +211,42 @@ return inertia.render('page', { routes: { login: loginUrl } })
 - **NEVER hardcode URLs** - always use `router.builder().make()` for route generation
 - Use `use:inertia` directive for all navigation links to maintain SPA behavior
 - Follow Svelte 5 runes mode patterns (`$props()`, `$derived()`) instead of legacy syntax
+
+## Error Handling Best Practices
+
+**CRITICAL: Avoid try/catch in Controllers for Validation**
+- **DO NOT** wrap validation or authentication logic in try/catch blocks in controllers
+- AdonisJS automatically handles validation errors and converts them to proper HTTP responses
+- Try/catch blocks can interfere with:
+  - Validation error responses (422 status codes)
+  - Flash message handling
+  - Proper error formatting for frontend
+- Let AdonisJS's global exception handler manage errors instead
+- Use try/catch only for specific business logic that requires custom error handling, not for validation
+
+**Example of what NOT to do:**
+```typescript
+// ❌ BAD - This prevents validation errors from reaching the frontend
+async register({ request, auth, response, session }: HttpContext) {
+  try {
+    const data = await request.validateUsing(registerValidator)
+    // ... rest of logic
+  } catch (error) {
+    // This catches validation errors and prevents proper error responses
+    session.flash('errors', error.messages)
+    return response.redirect().back()
+  }
+}
+```
+
+**Example of correct approach:**
+```typescript
+// ✅ GOOD - Let AdonisJS handle validation errors automatically
+async register({ request, auth, response, session }: HttpContext) {
+  const data = await request.validateUsing(registerValidator) // Throws ValidationException on error
+  const user = await User.create(data)
+  await auth.use('web').login(user)
+  session.flash('success', 'Registration successful!')
+  return response.redirect().toRoute('home')
+}
+```
