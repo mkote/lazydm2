@@ -2,12 +2,40 @@
   import { inertia, router, page } from '@inertiajs/svelte'
   import { Button } from "$lib/components/ui/button/index.js";
   import { Toaster } from '$lib/components/ui/sonner/index.js';
-  import FlashMessages from '$lib/components/FlashMessages.svelte';
+  import { toast } from 'svelte-sonner'
+  import { onMount } from 'svelte'
 
   let { children, routes = {} } = $props()
   
   // Get user from shared data
   let user = $derived($page.props.user)
+
+  // Handle flash messages globally in layout
+  onMount(() => {
+    const flash = $page.props.flash as { success?: string; errors?: any }
+    
+    if (flash?.success) {
+      toast.success(flash.success, {
+        duration: 2000,
+      })
+    }
+
+    if (flash?.errors) {
+      const errorMessage = typeof flash.errors === 'string' 
+        ? flash.errors 
+        : Array.isArray(flash.errors)
+        ? flash.errors.join(', ')
+        : typeof flash.errors === 'object' && flash.errors.general
+        ? flash.errors.general.join(', ')
+        : typeof flash.errors === 'object'
+        ? Object.entries(flash.errors).flatMap(([field, messages]: [string, any]) => messages).join(', ')
+        : 'An error occurred'
+      
+      toast.error(errorMessage, {
+        duration: 2000,
+      })
+    }
+  })
 
   function handleLogout() {
     router.post('/logout', {}, {
@@ -69,9 +97,6 @@
     {@render children()}
   </article>
 
-  <!-- Global Flash Messages Toast -->
-  <FlashMessages />
-  
   <!-- Sonner Toast Container -->
   <Toaster position="bottom-left" />
 </main>
