@@ -22,9 +22,10 @@ const inertiaConfig = defineConfig({
       }
     },
     flash: (ctx) => {
+      const flashMessages = ctx.session.flashMessages.all()
       return {
-        success: ctx.session.flashMessages.get('success'),
-        errors: ctx.session.flashMessages.get('errors'),
+        success: flashMessages.success,
+        errors: flashMessages.errors,
       }
     },
   },

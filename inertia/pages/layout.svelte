@@ -16,6 +16,7 @@
       }
     })
   }
+
 </script>
 
 <main class="min-h-screen bg-background">
