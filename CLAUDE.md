@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a LazyDM project built with AdonisJS 6 and Svelte using Inertia.js for the frontend. The application uses PostgreSQL as the database and includes authentication, session management, and server-side rendering.
+This is a LazyDM project built with AdonisJS 6 and Svelte 5 using Inertia.js for the frontend. The application uses PostgreSQL as the database and includes authentication, session management, and server-side rendering. The frontend uses TailwindCSS 4 and shadcn-svelte component library.
 
 ## Development Commands
 
@@ -39,22 +39,27 @@ This is a LazyDM project built with AdonisJS 6 and Svelte using Inertia.js for t
 
 **Frontend (Svelte + Inertia):**
 - **Pages:** `inertia/pages/` - Svelte page components
-- **App:** `inertia/app/` - Main application entry points
-- **Styles:** `inertia/css/` - Global CSS styles
+- **App:** `inertia/app/` - Main application entry points (app.ts, ssr.ts)
+- **Components:** `inertia/lib/components/` - Reusable Svelte components
+- **UI Components:** `inertia/lib/components/ui/` - shadcn-svelte components
+- **Styles:** `inertia/css/` - Global CSS styles with TailwindCSS
 - **Views:** `resources/views/` - Edge.js layout templates
 
 **Key Patterns:**
 - Uses path imports with `#` prefix (e.g., `#models/user`, `#controllers/*`)
+- Frontend uses `$lib` alias pointing to `inertia/lib`
 - Inertia.js for SPA-like experience with server-side routing
 - Server-side rendering (SSR) enabled for Svelte components
 - Hot module reload configured for controllers and middleware
+- Component library integration with shadcn-svelte and TailwindCSS variants
 
 ## Database
 
-- PostgreSQL database
+- PostgreSQL database (configured via Docker Compose)
 - Uses Lucid ORM for database operations
 - Prefer eager loading over lazy loading for associated models
 - Use `psql` CLI to query database (credentials in `.env`)
+- Session-based authentication with User model using auth finder mixin
 
 ## Testing
 
