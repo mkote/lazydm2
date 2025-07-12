@@ -9,27 +9,44 @@ This is a LazyDM project built with AdonisJS 6 and Svelte 5 using Inertia.js for
 ## Development Commands
 
 **Core Development:**
+
 - `npm run dev` - Start development server with hot module reload
 - `npm run build` - Build the application for production
 - `npm start` - Start production server
 
 **Code Quality:**
+
 - `npm run lint` - Run ESLint
 - `npm run format` - Format code with Prettier
 - `npm run typecheck` - Run TypeScript compiler checks
 
 **Testing:**
+
 - `node ace test` - Run all tests
 - `node ace test unit` - Run unit tests only
 - `node ace test functional` - Run functional tests only
 
+**Database:**
+
+- `node ace migration:run` - Run pending migrations
+- `node ace migration:rollback` - Rollback last migration
+- `node ace make:migration` - Create new migration
+- `node ace make:model` - Create new model
+- `node ace db:seed` - Run database seeders
+
+**Component Generation:**
+
+- `npx shadcn-svelte@latest add <component>` - Add shadcn-svelte components
+
 **AdonisJS CLI:**
+
 - `node ace` - Show available Ace commands
 - Use `node ace` to scaffold models, migrations, controllers, etc.
 
 ## Architecture
 
 **Backend (AdonisJS):**
+
 - **Models:** `app/models/` - Lucid ORM models
 - **Controllers:** `app/controllers/` - HTTP request handlers
 - **Middleware:** `app/middleware/` - Authentication and request processing
@@ -38,6 +55,7 @@ This is a LazyDM project built with AdonisJS 6 and Svelte 5 using Inertia.js for
 - **Database:** `database/migrations/` - Database schema migrations
 
 **Frontend (Svelte + Inertia):**
+
 - **Pages:** `inertia/pages/` - Svelte page components
 - **App:** `inertia/app/` - Main application entry points (app.ts, ssr.ts)
 - **Components:** `inertia/lib/components/` - Reusable Svelte components
@@ -46,12 +64,19 @@ This is a LazyDM project built with AdonisJS 6 and Svelte 5 using Inertia.js for
 - **Views:** `resources/views/` - Edge.js layout templates
 
 **Key Patterns:**
+
 - Uses path imports with `#` prefix (e.g., `#models/user`, `#controllers/*`)
 - Frontend uses `$lib` alias pointing to `inertia/lib`
 - Inertia.js for SPA-like experience with server-side routing
 - Server-side rendering (SSR) enabled for Svelte components
 - Hot module reload configured for controllers and middleware
 - Component library integration with shadcn-svelte and TailwindCSS variants
+
+**Import/Path Configuration:**
+
+- Backend: `#` prefix imports defined in package.json (e.g., `#models/*`, `#controllers/*`)
+- Frontend: `$lib` alias points to `inertia/lib`, `~` points to `inertia/`
+- shadcn-svelte components configured with aliases in `components.json`
 
 ## Database
 
@@ -68,6 +93,7 @@ This is a LazyDM project built with AdonisJS 6 and Svelte 5 using Inertia.js for
 - Use AdonisJS model factories for test data
 - All tests must pass before completing tasks
 - Test files: `tests/unit/**/*.spec.ts` and `tests/functional/**/*.spec.ts`
+- Unit tests timeout: 2000ms, Functional tests timeout: 30000ms
 
 ## Important Notes
 

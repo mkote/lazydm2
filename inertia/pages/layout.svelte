@@ -1,16 +1,42 @@
 <script lang="ts">
   import { inertia } from '@inertiajs/svelte'
+  import { Button } from "$lib/components/ui/button/index.js";
 
-  let { children } = $props()
+  let { children, routes = {} } = $props()
 </script>
 
-<main>
-  <header>
-    <a use:inertia href="/">Home</a>
-    <a use:inertia href="/about">About</a>
-    <a use:inertia href="/contact">Contact</a>
+<main class="min-h-screen bg-background">
+  <header class="border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <div class="container mx-auto flex h-16 items-center justify-between px-4">
+      <!-- Logo/Title Section -->
+      <div class="flex items-center">
+        <a use:inertia href="/" class="flex items-center space-x-2">
+          <i class="fa-solid fa-dice-d20 text-2xl text-primary"></i>
+          <span class="text-2xl font-bold text-primary">LazyDM</span>
+        </a>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="flex items-center space-x-4">
+        {#if routes.register}
+          <a use:inertia href={routes.register}>
+            <Button variant="outline" class="text-sm">
+              Register
+            </Button>
+          </a>
+        {/if}
+        {#if routes.login}
+          <a use:inertia href={routes.login}>
+            <Button class="text-sm">
+              Login
+            </Button>
+          </a>
+        {/if}
+      </div>
+    </div>
   </header>
-  <article>
+
+  <article class="container mx-auto px-4 py-6">
     {@render children()}
   </article>
 </main>

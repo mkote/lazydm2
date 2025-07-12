@@ -4,7 +4,7 @@ import { getDirname } from '@adonisjs/core/helpers'
 import inertia from '@adonisjs/inertia/client'
 import { svelte } from '@sveltejs/vite-plugin-svelte'
 import adonisjs from '@adonisjs/vite/client'
-import path from "path";
+import path from 'node:path'
 
 export default defineConfig({
   plugins: [
@@ -15,7 +15,7 @@ export default defineConfig({
         entrypoint: 'inertia/app/ssr.ts',
       },
     }),
-    svelte({ compilerOptions: { hydratable: true } }),
+    svelte(),
     adonisjs({
       entrypoints: ['inertia/app/app.ts'],
       reload: ['resources/views/**/*.edge'],
@@ -28,7 +28,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '~/': `${getDirname(import.meta.url)}/inertia/`,
-      $lib: path.resolve("./inertia/lib"),
+      '$lib': path.resolve('./inertia/lib'),
     },
   },
 })
