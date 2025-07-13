@@ -79,6 +79,7 @@
     "@inertiajs/svelte": "^2.0.14",
     "@vinejs/vine": "^3.0.1",
     "edge.js": "^6.2.1",
+    "lucide-svelte": "^0.525.0",
     "luxon": "^3.6.1",
     "pg": "^8.16.3",
     "reflect-metadata": "^0.2.2",

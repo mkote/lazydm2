@@ -4,8 +4,11 @@
   import { Button } from '$lib/components/ui/button/index.js'
   import * as Card from '$lib/components/ui/card/index.js'
   import { Badge } from '$lib/components/ui/badge/index.js'
+  import { Plus, Image } from 'lucide-svelte'
 
-  let { campaign, routes } = $props()
+  let { campaign, sessions = [], routes } = $props()
+
+
 </script>
 
 <svelte:head>
@@ -13,7 +16,8 @@
 </svelte:head>
 
 <Layout>
-  <div class="max-w-4xl mx-auto py-8 px-4">
+  <div class="py-8 px-4">
+    <!-- Campaign Header -->
     <div class="flex items-center justify-between mb-8">
       <div>
         <h1 class="text-3xl font-bold">{campaign.name}</h1>
@@ -29,28 +33,79 @@
       </Button>
     </div>
 
-    <div class="grid gap-6">
-      <Card.Root>
-        <Card.Header>
-          <Card.Title>Campaign Overview</Card.Title>
-          <Card.Description>
-            Welcome to your campaign dashboard. This is where you'll manage all aspects of your adventure.
-          </Card.Description>
-        </Card.Header>
-        <Card.Content>
-          <div class="text-center py-12 text-muted-foreground">
-            <h3 class="text-lg font-semibold mb-2">Campaign features coming soon!</h3>
-            <p>This is a placeholder page. Future features will include:</p>
-            <ul class="list-disc list-inside mt-4 space-y-1">
-              <li>Session management</li>
-              <li>Character tracking</li>
-              <li>World building tools</li>
-              <li>Story notes and secrets</li>
-              <li>Monster and item databases</li>
-            </ul>
-          </div>
-        </Card.Content>
-      </Card.Root>
+    <!-- Campaign Opening -->
+    {#if campaign.opening}
+      <div class="mb-8">
+        <div class="bg-muted/30 rounded-lg p-4">
+          <p class="text-sm text-muted-foreground leading-relaxed italic">
+            {campaign.opening}
+          </p>
+        </div>
+      </div>
+    {/if}
+
+    <!-- Sessions Section -->
+    <div class="space-y-6">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-semibold">Game Sessions</h2>
+        <Button class="gap-2">
+          <Plus class="h-4 w-4" />
+          New Session
+        </Button>
+      </div>
+
+      {#if sessions.length === 0}
+        <Card.Root>
+          <Card.Content class="pt-6">
+            <div class="text-center py-12">
+              <Calendar class="h-12 w-12 mx-auto text-muted-foreground mb-4" />
+              <h3 class="text-lg font-semibold mb-2">No sessions yet</h3>
+              <p class="text-muted-foreground mb-4">
+                Start your adventure by creating your first game session.
+              </p>
+              <Button>
+                <Plus class="h-4 w-4 mr-2" />
+                Create First Session
+              </Button>
+            </div>
+          </Card.Content>
+        </Card.Root>
+      {:else}
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {#each sessions as session}
+            <Card.Root class="hover:shadow-md transition-shadow cursor-pointer overflow-hidden p-0">
+              <!-- Session Artwork -->
+              <div class="h-32 bg-muted relative">
+                {#if session.artwork}
+                  <img 
+                    src={session.artwork} 
+                    alt="Session artwork for {session.title}"
+                    class="w-full h-full object-cover"
+                  />
+                {:else}
+                  <div class="w-full h-full flex items-center justify-center">
+                    <Image class="h-12 w-12 text-muted-foreground/30" />
+                  </div>
+                {/if}
+              </div>
+
+              <div class="px-4 pt-2 pb-4 space-y-1">
+                <h3 class="text-base font-semibold">
+                  Session {session.sessionNumber}: {session.title}
+                </h3>
+                
+                <!-- Session Summary -->
+                {#if session.summary}
+                  <p class="text-sm text-muted-foreground line-clamp-2">
+                    {session.summary}
+                  </p>
+                {/if}
+              </div>
+            </Card.Root>
+          {/each}
+        </div>
+      {/if}
     </div>
+
   </div>
 </Layout>
