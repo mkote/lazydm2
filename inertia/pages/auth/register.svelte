@@ -49,11 +49,10 @@
               class={$form.errors.email ? 'border-red-500 focus:border-red-500' : ''}
               placeholder="Enter your email"
             />
+            {#if $form.errors.email}
+              <div class="text-sm text-red-600">{$form.errors.email}</div>
+            {/if}
           </div>
-          {#if $form.errors.email}
-            <div>email error</div>
-            <div>{$form.errors.email}</div>
-          {/if}
 
           <div class="space-y-2">
             <Label for="username">Username</Label>
@@ -66,8 +65,7 @@
               placeholder="Choose a username"
             />
             {#if $form.errors.username}
-              <div>username error</div>
-              <div>{$form.errors.username}</div>
+              <div class="text-sm text-red-600">{$form.errors.username}</div>
             {/if}
           </div>
 
@@ -76,11 +74,14 @@
             <Input
               id="password"
               type="password"
-              bind:value={$form.errors.password}
+              bind:value={$form.password}
               required
               class={$form.errors.password ? 'border-red-500 focus:border-red-500' : ''}
               placeholder="Enter your password"
             />
+            {#if $form.errors.password}
+              <div class="text-sm text-red-600">{$form.errors.password}</div>
+            {/if}
           </div>
 
           <div class="space-y-2">
@@ -93,6 +94,9 @@
               class={$form.errors.password_confirmation ? 'border-red-500 focus:border-red-500' : ''}
               placeholder="Confirm your password"
             />
+            {#if $form.errors.password_confirmation}
+              <div class="text-sm text-red-600">{$form.errors.password_confirmation}</div>
+            {/if}
           </div>
 
           <Button type="submit" class="w-full" disabled={$form.processing}>

@@ -17,14 +17,10 @@
 
   function handleSubmit(event: Event) {
     event.preventDefault()
-    form.post(routes.login)
+    $form.post(routes.login)
   }
 
-  function getFieldError(field: string): boolean {
-    return form.errors[field] !== undefined
-  }
-
-  let hasValidationErrors = $derived(form.hasErrors)
+  let hasValidationErrors = $derived($form.hasErrors)
 </script>
 
 <svelte:head>
@@ -45,13 +41,10 @@
       <Card.Content class="space-y-4">
         {#if hasValidationErrors}
           <Alert.Root variant="destructive">
-            <Alert.Title>Please fix the following errors:</Alert.Title>
             <Alert.Description>
-              <ul class="mt-2 list-disc list-inside space-y-1">
-                {#each Object.entries(form.errors) as [field, error]}
-                  <li><strong>{field}:</strong> {error}</li>
-                {/each}
-              </ul>
+              {#each Object.values($form.errors) as error}
+                <div>{error.replace(/^[A-Z_]+:\s*/, '')}</div>
+              {/each}
             </Alert.Description>
           </Alert.Root>
         {/if}
@@ -62,9 +55,9 @@
             <Input
               id="email"
               type="email"
-              bind:value={form.email}
+              bind:value={$form.email}
               required
-              class={getFieldError('email') ? 'border-red-500 focus:border-red-500' : ''}
+              class={$form.errors.email ? 'border-red-500 focus:border-red-500' : ''}
               placeholder="Enter your email"
             />
           </div>
@@ -74,15 +67,15 @@
             <Input
               id="password"
               type="password"
-              bind:value={form.password}
+              bind:value={$form.password}
               required
-              class={getFieldError('password') ? 'border-red-500 focus:border-red-500' : ''}
+              class={$form.errors.password ? 'border-red-500 focus:border-red-500' : ''}
               placeholder="Enter your password"
             />
           </div>
 
-          <Button type="submit" class="w-full" disabled={form.processing}>
-            {form.processing ? 'Signing in...' : 'Sign in'}
+          <Button type="submit" class="w-full" disabled={$form.processing}>
+            {$form.processing ? 'Signing in...' : 'Sign in'}
           </Button>
         </form>
       </Card.Content>
