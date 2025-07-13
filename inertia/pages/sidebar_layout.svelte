@@ -6,15 +6,9 @@
 	import { page } from "@inertiajs/svelte";
 
 	let { children } = $props();
-	
+
 	// Access shared data from middleware
 	let sidemenu = $derived($page.props.sidemenu);
-	
-	// Debug: log page props
-	$effect(() => {
-		console.log('All page props:', $page.props);
-		console.log('Sidemenu from page props:', sidemenu);
-	});
 </script>
 
 <Sidebar.Provider>
