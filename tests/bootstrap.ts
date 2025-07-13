@@ -24,7 +24,7 @@ export const plugins: Config['plugins'] = [
   sessionApiClient(app),
   shieldApiClient(),
   inertiaApiClient(app),
-  authApiClient(app)
+  authApiClient(app),
 ]
 
 /**

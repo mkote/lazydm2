@@ -1,8 +1,8 @@
 import type { HttpContext } from '@adonisjs/core/http'
 import type { NextFn } from '@adonisjs/core/types/http'
 
-export default class SidemenuContextMiddleware{
-  async handle({ inertia, auth}: HttpContext, next: NextFn) {
+export default class SidemenuContextMiddleware {
+  async handle({ inertia, auth }: HttpContext, next: NextFn) {
     // Check if the user is authenticated
     // If not, we can skip adding sidemenu items
     const isAuthenticated = auth?.isAuthenticated
@@ -14,47 +14,46 @@ export default class SidemenuContextMiddleware{
       campaigns: [
         {
           id: 1,
-          name: "Curse of the Black Pearl",
-          url: "#",
+          name: 'Curse of the Black Pearl',
+          url: '#',
         },
         {
           id: 2,
-          name: "Freeze Force Five",
-          url: "#",
+          name: 'Freeze Force Five',
+          url: '#',
         },
       ],
       navMain: [
         {
-          title: "Sessions",
-          url: "#",
+          title: 'Sessions',
+          url: '#',
           isActive: true,
         },
         {
-          title: "World & Locations",
-          url: "#",
+          title: 'World & Locations',
+          url: '#',
         },
         {
-          title: "Characters & NPCs",
-          url: "#",
+          title: 'Characters & NPCs',
+          url: '#',
         },
         {
-          title: "Secrets & Clues",
-          url: "#",
+          title: 'Secrets & Clues',
+          url: '#',
         },
         {
-          title: "Monsters",
-          url: "#",
+          title: 'Monsters',
+          url: '#',
         },
         {
-          title: "Magic Items",
-          url: "#",
+          title: 'Magic Items',
+          url: '#',
         },
       ],
-    };
-
+    }
 
     inertia.share({
-      sidemenu: data
+      sidemenu: data,
     })
 
     return next()

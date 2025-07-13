@@ -23,27 +23,27 @@ export default class AuthController {
   }
 
   async register({ request, auth, response, session }: HttpContext) {
-      const data = await request.validateUsing(registerValidator)
+    const data = await request.validateUsing(registerValidator)
 
-      const user = await User.create({
-        email: data.email,
-        username: data.username,
-        password: data.password,
-      })
+    const user = await User.create({
+      email: data.email,
+      username: data.username,
+      password: data.password,
+    })
 
-      await auth.use('web').login(user)
-      session.flash('success', 'Registration successful! Welcome to LazyDM.')
+    await auth.use('web').login(user)
+    session.flash('success', 'Registration successful! Welcome to LazyDM.')
 
-      return response.redirect().toRoute('home')
+    return response.redirect().toRoute('home')
   }
 
   async login({ request, auth, response, session }: HttpContext) {
-      const { email, password } = await request.validateUsing(loginValidator)
-      const user = await User.verifyCredentials(email, password)
-      await auth.use('web').login(user)
+    const { email, password } = await request.validateUsing(loginValidator)
+    const user = await User.verifyCredentials(email, password)
+    await auth.use('web').login(user)
 
-      session.flash('success', `Welcome back, ${user.username}!`)
-      return response.redirect().toRoute('home')
+    session.flash('success', `Welcome back, ${user.username}!`)
+    return response.redirect().toRoute('home')
   }
 
   async logout({ auth, response, session }: HttpContext) {
