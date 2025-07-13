@@ -250,3 +250,44 @@ async register({ request, auth, response, session }: HttpContext) {
   return response.redirect().toRoute('home')
 }
 ```
+
+## Testing Best Practices
+
+**Authentication Testing:**
+- Use `UserFactory.create()` for test users with known password ('password')
+- Always include `.loginAs(user)` for authenticated requests
+- Use `.withCsrfToken()` for POST requests to pass CSRF protection
+- Use `.withInertia()` for requests to Inertia endpoints
+
+**Validation Error Testing:**
+- Check actual error keys returned by validators (e.g., `E_INVALID_CREDENTIALS`)
+- Use exact error messages from VineJS (e.g., 'The password_confirmation field and password field must be the same')
+- Test validation errors with `response.assertInertiaPropsContains({ errors: { field: 'message' }})`
+
+**Test Structure:**
+```typescript
+test.group('feature name', (group) => {
+  group.each.setup(() => testUtils.db().truncate())
+
+  test('successful case', async ({ client, assert, route }) => {
+    const response = await client.post(route('named.route'))
+      .json(validData)
+      .withCsrfToken()
+      .withInertia()
+
+    response.assertRedirectsTo('/expected-path')
+    response.assertStatus(200)
+  })
+})
+```
+
+**Flash Message Testing:**
+- For redirected responses, flash messages are cleared and not directly accessible
+- Focus on redirect URLs and database state changes instead of flash message content
+- Use `response.assertRedirectsTo()` to verify successful actions
+
+**Required Test Plugins:**
+- `authApiClient(app)` - Enables `.loginAs()` method
+- `sessionApiClient(app)` - Session management 
+- `shieldApiClient()` - CSRF token support
+- `inertiaApiClient(app)` - Inertia.js testing support
