@@ -6,7 +6,7 @@
   import SidebarLayout from './sidebar_layout.svelte'
   import TopbarLayout from './topbar_layout.svelte'
 
-  let { children } = $props()
+  let { children, routes } = $props()
 
   // Get user from shared data
   let user = $derived($page.props.user)
@@ -53,7 +53,7 @@
   {@render children()}
 </SidebarLayout>
 {:else}
-  <TopbarLayout>
+  <TopbarLayout routes={routes}>
   {@render children()}
   </TopbarLayout>
 {/if}

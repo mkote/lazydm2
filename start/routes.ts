@@ -8,8 +8,10 @@
 */
 
 import router from '@adonisjs/core/services/router'
+import { middleware } from './kernel.js'
 const HomeController = () => import('#controllers/home_controller')
 const AuthController = () => import('#controllers/auth_controller')
+const CampaignsController = () => import('#controllers/campaigns_controller')
 
 router.get('/', [HomeController, 'show']).as('home')
 
@@ -25,3 +27,9 @@ router
   .as('auth')
 
 router.post('/logout', [AuthController, 'logout']).as('logout')
+
+// Campaign routes (protected)
+router
+  .resource('campaigns', CampaignsController)
+  .only(['index', 'create', 'store', 'show'])
+  .use('*', middleware.auth())

@@ -1,11 +1,10 @@
 <script lang="ts">
   import Layout from '../layout.svelte'
-  import { inertia, useForm, router } from '@inertiajs/svelte'
+  import { inertia, useForm } from '@inertiajs/svelte'
   import { Button } from '$lib/components/ui/button/index.js'
   import { Input } from '$lib/components/ui/input/index.js'
   import { Label } from '$lib/components/ui/label/index.js'
   import * as Card from '$lib/components/ui/card/index.js'
-  import * as Alert from '$lib/components/ui/alert/index.js'
 
   let { routes } = $props()
 
@@ -18,6 +17,7 @@
   })
 
   function handleSubmit(event: Event) {
+    console.log(event)
     event.preventDefault()
     $form.post(routes.register)
   }

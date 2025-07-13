@@ -102,6 +102,7 @@ This is a LazyDM project built with AdonisJS 6 and Svelte 5 using Inertia.js for
 ## Authentication System
 
 **Current Implementation:**
+
 - Session-based authentication with `User` model
 - User fields: `id`, `username` (unique, min 2 chars), `email` (unique), `password`
 - Routes: `/auth/login`, `/auth/register`, `/logout`
@@ -110,6 +111,7 @@ This is a LazyDM project built with AdonisJS 6 and Svelte 5 using Inertia.js for
 - Validation: Vine.js validators in `app/validators/auth.ts`
 
 **Key Features:**
+
 - Auto-login after successful registration
 - Flash messages for success/error feedback
 - Form validation with field-level error highlighting
@@ -135,6 +137,7 @@ return inertia.render('page', { routes: { login: loginUrl } })
 ## Svelte 5 + Inertia.js Best Practices
 
 **Component Props (Runes Mode):**
+
 ```svelte
 <!-- Use $props() instead of export let -->
 <script lang="ts">
@@ -143,6 +146,7 @@ return inertia.render('page', { routes: { login: loginUrl } })
 ```
 
 **Reactive Values:**
+
 ```svelte
 <!-- Use $derived instead of $: -->
 <script lang="ts">
@@ -151,6 +155,7 @@ return inertia.render('page', { routes: { login: loginUrl } })
 ```
 
 **Inertia Navigation:**
+
 ```svelte
 <!-- Always use use:inertia for SPA navigation -->
 <script lang="ts">
@@ -161,11 +166,12 @@ return inertia.render('page', { routes: { login: loginUrl } })
 ```
 
 **Form Submissions:**
+
 ```svelte
 <!-- Use router.post() for form submissions -->
 <script lang="ts">
   import { router } from '@inertiajs/svelte'
-  
+
   function handleSubmit() {
     router.post(routes.register, form, {
       onFinish: () => { /* cleanup */ }
@@ -177,11 +183,13 @@ return inertia.render('page', { routes: { login: loginUrl } })
 ## shadcn-svelte Integration
 
 **Available Components:**
+
 - `Button`, `Input`, `Label`, `Card`, `Alert`, `Checkbox`
 - Located in `inertia/lib/components/ui/`
 - Use `npx shadcn-svelte@latest add <component>` to add more
 
 **Usage Pattern:**
+
 ```svelte
 <script lang="ts">
   import { Button } from '$lib/components/ui/button/index.js'
@@ -215,6 +223,7 @@ return inertia.render('page', { routes: { login: loginUrl } })
 ## Error Handling Best Practices
 
 **CRITICAL: Avoid try/catch in Controllers for Validation**
+
 - **DO NOT** wrap validation or authentication logic in try/catch blocks in controllers
 - AdonisJS automatically handles validation errors and converts them to proper HTTP responses
 - Try/catch blocks can interfere with:
@@ -225,6 +234,7 @@ return inertia.render('page', { routes: { login: loginUrl } })
 - Use try/catch only for specific business logic that requires custom error handling, not for validation
 
 **Example of what NOT to do:**
+
 ```typescript
 // ❌ BAD - This prevents validation errors from reaching the frontend
 async register({ request, auth, response, session }: HttpContext) {
@@ -240,6 +250,7 @@ async register({ request, auth, response, session }: HttpContext) {
 ```
 
 **Example of correct approach:**
+
 ```typescript
 // ✅ GOOD - Let AdonisJS handle validation errors automatically
 async register({ request, auth, response, session }: HttpContext) {
@@ -254,23 +265,27 @@ async register({ request, auth, response, session }: HttpContext) {
 ## Testing Best Practices
 
 **Authentication Testing:**
+
 - Use `UserFactory.create()` for test users with known password ('password')
 - Always include `.loginAs(user)` for authenticated requests
 - Use `.withCsrfToken()` for POST requests to pass CSRF protection
 - Use `.withInertia()` for requests to Inertia endpoints
 
 **Validation Error Testing:**
+
 - Check actual error keys returned by validators (e.g., `E_INVALID_CREDENTIALS`)
 - Use exact error messages from VineJS (e.g., 'The password_confirmation field and password field must be the same')
 - Test validation errors with `response.assertInertiaPropsContains({ errors: { field: 'message' }})`
 
 **Test Structure:**
+
 ```typescript
 test.group('feature name', (group) => {
   group.each.setup(() => testUtils.db().truncate())
 
   test('successful case', async ({ client, assert, route }) => {
-    const response = await client.post(route('named.route'))
+    const response = await client
+      .post(route('named.route'))
       .json(validData)
       .withCsrfToken()
       .withInertia()
@@ -282,12 +297,14 @@ test.group('feature name', (group) => {
 ```
 
 **Flash Message Testing:**
+
 - For redirected responses, flash messages are cleared and not directly accessible
 - Focus on redirect URLs and database state changes instead of flash message content
 - Use `response.assertRedirectsTo()` to verify successful actions
 
 **Required Test Plugins:**
+
 - `authApiClient(app)` - Enables `.loginAs()` method
-- `sessionApiClient(app)` - Session management 
+- `sessionApiClient(app)` - Session management
 - `shieldApiClient()` - CSRF token support
 - `inertiaApiClient(app)` - Inertia.js testing support

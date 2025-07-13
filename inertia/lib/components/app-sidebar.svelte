@@ -20,23 +20,24 @@
   let { user }: any = $derived($page.props.user)
 
 	// Transform campaigns for TeamSwitcher (maps to teams structure)
-	const teams = sidemenu?.campaigns?.map((campaign: any) => ({
+	const teams = $derived(sidemenu?.campaigns?.length > 0 ? sidemenu.campaigns.map((campaign: any) => ({
 		name: campaign.name,
 		logo: BookOpenIcon, // Use the existing BookOpenIcon from module script
-		plan: "Campaign"
-	})) || [
+		plan: "Campaign",
+		url: campaign.url
+	})) : [
 		// Fallback if no campaigns
 		{
 			name: "No Campaign",
 			logo: BookOpenIcon,
 			plan: "Default"
 		}
-	];
+	]);
 </script>
 
 <Sidebar.Root {collapsible} {...restProps}>
 	<Sidebar.Header>
-		<TeamSwitcher teams={teams} />
+		<TeamSwitcher teams={teams} campaigns={sidemenu?.campaigns || []} />
 	</Sidebar.Header>
 	<Sidebar.Content>
 		<NavMain items={sidemenu?.navMain || []} />
