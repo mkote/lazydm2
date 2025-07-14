@@ -64,6 +64,10 @@ export default class CampaignsController {
       sessions,
       routes: {
         index: router.builder().make('campaigns.index'),
+        createSession: router
+          .builder()
+          .params({ campaignId: campaign.id })
+          .make('game_sessions.store'),
       },
     })
   }

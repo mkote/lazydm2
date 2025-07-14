@@ -1,6 +1,6 @@
 <script lang="ts">
   import Layout from '../layout.svelte'
-  import { inertia } from '@inertiajs/svelte'
+  import { inertia, router } from '@inertiajs/svelte'
   import { Button } from '$lib/components/ui/button/index.js'
   import * as Card from '$lib/components/ui/card/index.js'
   import { Badge } from '$lib/components/ui/badge/index.js'
@@ -8,7 +8,9 @@
 
   let { campaign, sessions = [], routes } = $props()
 
-
+  function createSession() {
+    router.post(routes.createSession)
+  }
 </script>
 
 <svelte:head>
@@ -48,7 +50,7 @@
     <div class="space-y-6">
       <div class="flex items-center justify-between">
         <h2 class="text-2xl font-semibold">Game Sessions</h2>
-        <Button class="gap-2">
+        <Button class="gap-2" onclick={createSession}>
           <Plus class="h-4 w-4" />
           New Session
         </Button>
@@ -63,7 +65,7 @@
               <p class="text-muted-foreground mb-4">
                 Start your adventure by creating your first game session.
               </p>
-              <Button>
+              <Button onclick={createSession}>
                 <Plus class="h-4 w-4 mr-2" />
                 Create First Session
               </Button>
