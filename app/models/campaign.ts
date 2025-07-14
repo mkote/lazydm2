@@ -1,7 +1,8 @@
 import { DateTime } from 'luxon'
-import { BaseModel, column, belongsTo } from '@adonisjs/lucid/orm'
-import type { BelongsTo } from '@adonisjs/lucid/types/relations'
+import { BaseModel, column, belongsTo, hasMany } from '@adonisjs/lucid/orm'
+import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
 import User from './user.js'
+import GameSession from './game_session.js'
 
 export default class Campaign extends BaseModel {
   @column({ isPrimary: true })
@@ -14,6 +15,9 @@ export default class Campaign extends BaseModel {
   declare system: string
 
   @column()
+  declare opening: string | null
+
+  @column()
   declare userId: number
 
   @column.dateTime({ autoCreate: true })
@@ -24,4 +28,7 @@ export default class Campaign extends BaseModel {
 
   @belongsTo(() => User)
   declare user: BelongsTo<typeof User>
+
+  @hasMany(() => GameSession)
+  declare gameSessions: HasMany<typeof GameSession>
 }

@@ -4,7 +4,7 @@
   import { Button } from '$lib/components/ui/button/index.js'
   import * as Card from '$lib/components/ui/card/index.js'
   import { Badge } from '$lib/components/ui/badge/index.js'
-  import { Plus, Image } from 'lucide-svelte'
+  import { Plus, Image, Calendar } from 'lucide-svelte'
 
   let { campaign, sessions = [], routes } = $props()
 

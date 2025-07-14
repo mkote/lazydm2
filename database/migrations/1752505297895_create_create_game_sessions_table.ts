@@ -1,0 +1,28 @@
+import { BaseSchema } from '@adonisjs/lucid/schema'
+
+export default class extends BaseSchema {
+  protected tableName = 'game_sessions'
+
+  async up() {
+    this.schema.createTable(this.tableName, (table) => {
+      table.increments('id')
+      table.string('title').notNullable()
+      table.integer('session_number').notNullable()
+      table.text('summary').nullable()
+      table.string('artwork').nullable()
+      table
+        .integer('campaign_id')
+        .unsigned()
+        .references('id')
+        .inTable('campaigns')
+        .onDelete('CASCADE')
+
+      table.timestamp('created_at')
+      table.timestamp('updated_at')
+    })
+  }
+
+  async down() {
+    this.schema.dropTable(this.tableName)
+  }
+}

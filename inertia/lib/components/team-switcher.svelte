@@ -10,16 +10,16 @@
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	let { teams, campaigns }: { teams: { name: string; logo: any; plan: string; url?: string }[]; campaigns: any[] } = $props();
 	const sidebar = useSidebar();
-	
+
 	// Get current URL for active team matching
 	let currentUrl = $derived($page.url);
 
 	let activeTeam = $derived.by(() => {
 		if (!teams || teams.length === 0) return null;
-		
+
 		// Try to find a team that matches the current URL
 		const matchingTeam = teams.find(team => team.url && currentUrl === team.url);
-		
+
 		// Return matching team or default to first team
 		return matchingTeam || teams[0];
 	});
@@ -49,11 +49,7 @@
 						<div
 							class="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-lg"
 						>
-							{#if activeTeam.logo}
-								<svelte:component this={activeTeam.logo} class="size-4" />
-							{:else}
-								<PlusIcon class="size-4" />
-							{/if}
+						<PlusIcon class="size-4" />
 						</div>
 						<div class="grid flex-1 text-left text-sm leading-tight">
 							<span class="truncate font-medium">
