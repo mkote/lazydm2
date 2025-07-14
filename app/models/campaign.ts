@@ -31,4 +31,14 @@ export default class Campaign extends BaseModel {
 
   @hasMany(() => GameSession)
   declare gameSessions: HasMany<typeof GameSession>
+
+  static async getWithGameSessions(campaignId: number, userId: number) {
+    return await this.query()
+      .where('id', campaignId)
+      .where('user_id', userId)
+      .preload('gameSessions', (query) => {
+        query.orderBy('session_number', 'asc')
+      })
+      .firstOrFail()
+  }
 }

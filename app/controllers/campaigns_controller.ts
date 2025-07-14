@@ -49,13 +49,7 @@ export default class CampaignsController {
    * Show individual record
    */
   async show({ params, auth, inertia }: HttpContext) {
-    const campaign = await Campaign.query()
-      .where('id', params.id)
-      .where('user_id', auth.user!.id)
-      .preload('gameSessions', (query) => {
-        query.orderBy('session_number', 'asc')
-      })
-      .firstOrFail()
+    const campaign = await Campaign.getWithGameSessions(params.id, auth.user!.id)
 
     const sessions = campaign.gameSessions.map((session) => ({
       id: session.id,
