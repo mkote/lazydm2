@@ -1,5 +1,6 @@
 import { UserFactory } from '#database/factories/user_factory'
 import { CampaignFactory } from '#database/factories/campaign_factory'
+import { GameSessionFactory } from '#database/factories/game_session_factory'
 import Campaign from '#models/campaign'
 import testUtils from '@adonisjs/core/services/test_utils'
 import { test } from '@japa/runner'
@@ -122,6 +123,7 @@ test.group('campaigns', (group) => {
         name: campaign.name,
         system: campaign.system,
       },
+      sessions: [],
     })
   })
 
@@ -161,5 +163,146 @@ test.group('campaigns', (group) => {
     const props = response.inertiaProps
     assert.equal(props.campaigns.length, 1)
     assert.equal(props.campaigns[0].name, 'User 1 Campaign')
+  })
+
+  test('campaign show includes game sessions ordered by session number', async ({
+    client,
+    route,
+    assert,
+  }) => {
+    const user = await UserFactory.create()
+    const campaign = await CampaignFactory.merge({ userId: user.id }).create()
+
+    // Create sessions in reverse order
+    await GameSessionFactory.merge({
+      campaignId: campaign.id,
+      sessionNumber: 3,
+      title: 'Third Session',
+      summary: 'Third summary',
+    }).create()
+
+    await GameSessionFactory.merge({
+      campaignId: campaign.id,
+      sessionNumber: 1,
+      title: 'First Session',
+      summary: 'First summary',
+    }).create()
+
+    await GameSessionFactory.merge({
+      campaignId: campaign.id,
+      sessionNumber: 2,
+      title: 'Second Session',
+      summary: 'Second summary',
+    }).create()
+
+    const response = await client
+      .get(route('campaigns.show', { id: campaign.id }))
+      .loginAs(user)
+      .withInertia()
+
+    response.assertStatus(200)
+    response.assertInertiaComponent('campaigns/show')
+
+    const props = response.inertiaProps
+    assert.equal(props.sessions.length, 3)
+    assert.equal(props.sessions[0].title, 'First Session')
+    assert.equal(props.sessions[0].sessionNumber, 1)
+    assert.equal(props.sessions[1].title, 'Second Session')
+    assert.equal(props.sessions[1].sessionNumber, 2)
+    assert.equal(props.sessions[2].title, 'Third Session')
+    assert.equal(props.sessions[2].sessionNumber, 3)
+  })
+
+  test('campaign show includes game session artwork when available', async ({
+    client,
+    route,
+    assert,
+  }) => {
+    const user = await UserFactory.create()
+    const campaign = await CampaignFactory.merge({ userId: user.id }).create()
+
+    await GameSessionFactory.merge({
+      campaignId: campaign.id,
+      sessionNumber: 1,
+      title: 'Session with Artwork',
+      artwork: 'https://example.com/image.jpg',
+    }).create()
+
+    await GameSessionFactory.merge({
+      campaignId: campaign.id,
+      sessionNumber: 2,
+      title: 'Session without Artwork',
+      artwork: null,
+    }).create()
+
+    const response = await client
+      .get(route('campaigns.show', { id: campaign.id }))
+      .loginAs(user)
+      .withInertia()
+
+    response.assertStatus(200)
+
+    const props = response.inertiaProps
+    assert.equal(props.sessions.length, 2)
+    assert.equal(props.sessions[0].artwork, 'https://example.com/image.jpg')
+    assert.isNull(props.sessions[1].artwork)
+  })
+
+  test('campaign show returns empty sessions array when no sessions exist', async ({
+    client,
+    route,
+    assert,
+  }) => {
+    const user = await UserFactory.create()
+    const campaign = await CampaignFactory.merge({ userId: user.id }).create()
+
+    const response = await client
+      .get(route('campaigns.show', { id: campaign.id }))
+      .loginAs(user)
+      .withInertia()
+
+    response.assertStatus(200)
+    response.assertInertiaComponent('campaigns/show')
+
+    const props = response.inertiaProps
+    assert.equal(props.sessions.length, 0)
+  })
+
+  test('campaign show includes opening text when available', async ({ client, route, assert }) => {
+    const user = await UserFactory.create()
+    const campaign = await CampaignFactory.merge({
+      userId: user.id,
+      opening: 'This is the opening text for the campaign.',
+    }).create()
+
+    const response = await client
+      .get(route('campaigns.show', { id: campaign.id }))
+      .loginAs(user)
+      .withInertia()
+
+    response.assertStatus(200)
+
+    const props = response.inertiaProps
+    assert.equal(props.campaign.opening, 'This is the opening text for the campaign.')
+  })
+
+  test('user cannot view game sessions from another users campaign', async ({ client, route }) => {
+    const user1 = await UserFactory.create()
+    const user2 = await UserFactory.create()
+    const campaign = await CampaignFactory.merge({ userId: user2.id }).create()
+
+    // Create session for user2's campaign
+    await GameSessionFactory.merge({
+      campaignId: campaign.id,
+      sessionNumber: 1,
+      title: 'Private Session',
+    }).create()
+
+    const response = await client
+      .get(route('campaigns.show', { id: campaign.id }))
+      .loginAs(user1)
+      .withInertia()
+
+    response.assertStatus(404)
   })
 })
