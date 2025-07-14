@@ -21,6 +21,7 @@
 
 	// Transform campaigns for TeamSwitcher (maps to teams structure)
 	const teams = $derived(sidemenu?.campaigns?.length > 0 ? sidemenu.campaigns.map((campaign: any) => ({
+		id: campaign.id,
 		name: campaign.name,
 		logo: BookOpenIcon, // Use the existing BookOpenIcon from module script
 		plan: "Campaign",
@@ -28,6 +29,7 @@
 	})) : [
 		// Fallback if no campaigns
 		{
+			id: "no-campaign",
 			name: "No Campaign",
 			logo: BookOpenIcon,
 			plan: "Default"

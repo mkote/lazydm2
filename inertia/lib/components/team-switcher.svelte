@@ -8,7 +8,7 @@
 
 	// This should be `Component` after @lucide/svelte updates types
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	let { teams, campaigns }: { teams: { name: string; logo: any; plan: string; url?: string }[]; campaigns: any[] } = $props();
+	let { teams, campaigns }: { teams: { id: string | number; name: string; logo: any; plan: string; url?: string }[]; campaigns: any[] } = $props();
 	const sidebar = useSidebar();
 
 	// Get current URL for active team matching
@@ -79,7 +79,7 @@
 				sideOffset={4}
 			>
 				<DropdownMenu.Label class="text-muted-foreground text-xs">Teams</DropdownMenu.Label>
-				{#each teams as team, index (team.name)}
+				{#each teams as team, index (team.id)}
 					<DropdownMenu.Item onSelect={() => selectCampaign(team)} class="gap-2 p-2">
 						<div class="flex size-6 items-center justify-center rounded-md border">
 							<svelte:component this={team.logo} class="size-3.5 shrink-0" />
