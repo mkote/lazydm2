@@ -5,15 +5,16 @@
   import { toast } from 'svelte-sonner'
   import { onMount } from 'svelte'
 
-  let { children, routes = {} } = $props()
-  
+  let { children } = $props()
+
   // Get user from shared data
-  let user = $derived($page.props.user)
+  let user: any = $derived($page.props.user)
+  let routes: any = $derived($page.props.routes)
 
   // Handle flash messages globally in layout
   onMount(() => {
     const flash = $page.props.flash as { success?: string; errors?: any }
-    
+
     if (flash?.success) {
       toast.success(flash.success, {
         duration: 2000,
@@ -21,16 +22,16 @@
     }
 
     if (flash?.errors) {
-      const errorMessage = typeof flash.errors === 'string' 
-        ? flash.errors 
+      const errorMessage = typeof flash.errors === 'string'
+        ? flash.errors
         : Array.isArray(flash.errors)
         ? flash.errors.join(', ')
         : typeof flash.errors === 'object' && flash.errors.general
         ? flash.errors.general.join(', ')
         : typeof flash.errors === 'object'
-        ? Object.entries(flash.errors).flatMap(([field, messages]: [string, any]) => messages).join(', ')
+        ? Object.entries(flash.errors).flatMap(([_, messages]: [string, any]) => messages).join(', ')
         : 'An error occurred'
-      
+
       toast.error(errorMessage, {
         duration: 2000,
       })
@@ -65,9 +66,9 @@
           <span class="text-sm text-muted-foreground">
             Welcome, {user.username}!
           </span>
-          <Button 
-            variant="outline" 
-            class="text-sm" 
+          <Button
+            variant="outline"
+            class="text-sm"
             onclick={handleLogout}
           >
             Logout
