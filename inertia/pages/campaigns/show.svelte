@@ -1,12 +1,14 @@
 <script lang="ts">
   import Layout from '../layout.svelte'
-  import { inertia, router } from '@inertiajs/svelte'
+  import { inertia, Link, router } from '@inertiajs/svelte'
   import { Button } from '$lib/components/ui/button/index.js'
   import * as Card from '$lib/components/ui/card/index.js'
   import { Badge } from '$lib/components/ui/badge/index.js'
   import { Plus, Image, Calendar } from 'lucide-svelte'
+  import { type InferPageProps } from '@adonisjs/inertia/types'
+  import type CampaignsController from '#controllers/campaigns_controller'
 
-  let { campaign, sessions = [], routes } = $props()
+  let { campaign, sessions = [], routes }: InferPageProps<CampaignsController, 'show'> = $props()
 
   function createSession() {
     router.post(routes.createSession)
@@ -75,12 +77,13 @@
       {:else}
         <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {#each sessions as session}
+          <Link href={ session.edit_url }>
             <Card.Root class="hover:shadow-md transition-shadow cursor-pointer overflow-hidden p-0">
               <!-- Session Artwork -->
               <div class="h-32 bg-muted relative">
                 {#if session.artwork}
-                  <img 
-                    src={session.artwork} 
+                  <img
+                    src={session.artwork}
                     alt="Session artwork for {session.title}"
                     class="w-full h-full object-cover"
                   />
@@ -95,7 +98,7 @@
                 <h3 class="text-base font-semibold">
                   Session {session.sessionNumber}: {session.title}
                 </h3>
-                
+
                 <!-- Session Summary -->
                 {#if session.summary}
                   <p class="text-sm text-muted-foreground line-clamp-2">
@@ -104,6 +107,7 @@
                 {/if}
               </div>
             </Card.Root>
+          </Link>
           {/each}
         </div>
       {/if}

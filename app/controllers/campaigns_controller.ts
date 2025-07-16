@@ -57,6 +57,7 @@ export default class CampaignsController {
       sessionNumber: session.sessionNumber,
       summary: session.summary,
       artwork: session.artwork,
+      edit_url: router.builder().params({ id: session.id }).make('game_sessions.edit')
     }))
 
     return inertia.render('campaigns/show', {
